@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>Workshop (mock backend)</title></head>
+<body>
+<div id="root"></div>
+<script>
+  // DEV ONLY: stands in for the Rust backend so the UI can be tested in a browser.
+  // Serves the real library through the static server on :47719 and lets tests replay job events.
+  const BASE = 'http://127.0.0.1:47719/data';
+  const SLUGS = { model: ['four-stroke-engine'], diagram: ['how-a-cache-works'], circuit: ['555-led-blinker'], project: [] };
+  const FOLDER = { model: 'models', diagram: 'diagrams', circuit: 'circuits', project: 'projects' };
+  const cbs = {}; let cbId = 1; const listeners = [];
+  window.__mockEmit = (payload) => listeners.forEach((h) => cbs[h]?.({ event: 'job', id: 1, payload }));
+  window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener() {} };
+  window.__TAURI_INTERNALS__ = {
+    transformCallback(fn) { const id = cbId++; cbs[id] = fn; return id; },
+    async invoke(cmd, args) {
+      if (cmd === 'plugin:event|listen') { listeners.push(args.handler); return args.handler; }
+      if (cmd === 'plugin:event|unlisten') { const i = listeners.indexOf(args.eventId); if (i >= 0) listeners.splice(i, 1); return; }
+      if (cmd === 'bootstrap') return { base: BASE, data: 'C:/Workshop/data', runtime: 'C:/Workshop/runtime', settings: { gemini_key: '…ab12', voice: 'Sulafat' }, hasKey: true, running: [] };
+      if (cmd === 'engine_status') return { ok: true, hasKey: true, message: 'Gemini is ready. (mock)' };
+      if (cmd === 'speak') throw 'mock: no voice';
+      if (cmd === 'set_setting') return { [args.key]: args.value };
+      if (cmd === 'list_items') {
+        return Promise.all((SLUGS[args.kind] || []).map(async (s) => {
+          const m = await (await fetch(`/data/${FOLDER[args.kind]}/${s}/meta.json?${Date.now()}`)).json().catch(() => ({}));
+          const thumb = (await fetch(`/data/${FOLDER[args.kind]}/${s}/thumb.jpg`, { method: 'HEAD' })).ok;
+          return { title: s, ...m, slug: s, kind: args.kind, hasThumb: thumb, hasEntry: true };
+        }));
+      }
+      if (cmd === 'start_job') return { id: 'job-mock', slug: args.req.mode === 'new' ? null : args.req.slug, kind: args.req.kind, mode: args.req.mode };
+      console.log('mock invoke', cmd, args);
+      return null;
+    },
+  };
+</script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

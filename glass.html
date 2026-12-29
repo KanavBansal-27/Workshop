@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- DEV ONLY: preview of src/glass.css (not part of the built app). -->
+<html lang="en" data-theme="light">
+<head><meta charset="UTF-8" /><title>Workshop glass preview</title>
+<link rel="stylesheet" href="/src/styles.css" /><link rel="stylesheet" href="/src/glass.css" />
+<style>
+  .pair { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .half { position: relative; background: var(--bg); color: var(--ink); overflow: hidden; padding: 28px; }
+  .half svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stack { position: relative; display: grid; gap: 20px; justify-items: start; max-width: 340px; }
+  .stack button { border-radius: 999px; padding: 9px 18px; }
+  .panel { border-radius: 16px; padding: 16px 18px; }
+  .list { height: 170px; width: 100%; overflow: auto; }
+</style></head>
+<body><div class="pair" id="pair"></div>
+<script>
+  const half = (t) => `<section class="half" data-theme="${t}">
+    <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="var(--acc)" stroke-width="10">
+      <circle cx="130" cy="110" r="90"/><circle cx="130" cy="110" r="38" fill="var(--warn)" stroke="none"/>
+      <path d="M0 260H400M0 300H400M60 220V600M320 0V600" stroke="var(--ink3)" stroke-width="6"/>
+      <circle cx="250" cy="420" r="110" stroke="var(--bad)"/></svg>
+    <div class="stack">
+      <div class="chips"><button class="glass">Glass button</button><button class="primary glass glass-acc">Build</button><button class="glass" disabled>Disabled</button></div>
+      <div class="panel glass"><b>Glass panel</b><br>The drawing behind it is blurred, and the text stays readable.</div>
+      <div class="list glass-scroll">${Array.from({ length: 24 }, (_, i) => `<div>Scroll row ${i + 1}</div>`).join('')}</div>
+    </div></section>`;
+  document.getElementById('pair').innerHTML = half('light') + half('dark');
+</script>
+<script type="module">import { realGlass } from '/runtime/glass.js'; realGlass('.glass:not(.glass-sm)');</script></body></html>

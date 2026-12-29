@@ -1,0 +1,25 @@
+# Private: the library, the logs and settings.json, which holds the Gemini API key
+/data/
+.env
+.env.*
+*.key
+*.pem
+
+# Local notes and editor settings
+/CLAUDE.md
+/.claude/
+.vscode/
+.idea/
+
+# Built files (executables also contain the path of the computer they were built on)
+/dist/
+/src-tauri/target/
+/src-tauri/gen/
+*.exe
+*.tsbuildinfo
+*.log
+
+node_modules/
+__pycache__/
+Thumbs.db
+.DS_Store

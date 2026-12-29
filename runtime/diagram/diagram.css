@@ -1,0 +1,87 @@
+/* Workshop diagram page: on top of studio.css (same paper / blueprint themes, same glass). */
+:root, [data-theme="light"] { --t-blue: #2563eb; --t-amber: #c2700a; --t-red: #d92d20; --t-green: #15803d; --t-purple: #8b35d6; --t-grey: #6b7480; }
+[data-theme="dark"] { --t-blue: #60a5fa; --t-amber: #fbbf24; --t-red: #f87171; --t-green: #4ade80; --t-purple: #c792fb; --t-grey: #93a3b5; }
+.dg-svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; user-select: none; touch-action: none; }
+.dg-svg:active { cursor: grabbing; }
+
+/* one colour per tone: --t is the ink of a part */
+.dg-item, .dg-curve, .dg-tick { --t: var(--ink2); }
+.t-blue { --t: var(--t-blue); } .t-amber { --t: var(--t-amber); } .t-red { --t: var(--t-red); } .t-green { --t: var(--t-green); } .t-purple { --t: var(--t-purple); } .t-grey { --t: var(--t-grey); }
+.dg-item { transition: opacity .25s; }
+.dg-item.off { opacity: .38; }
+.dg-item.dim { opacity: .3; }
+.dg-item.has-info { cursor: pointer; }
+.dg-shape { fill: var(--card); stroke: var(--line2); stroke-width: 1.5; }
+.dg-word { font-family: var(--sans); font-weight: 600; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.dg-sub { font-family: var(--sans); fill: var(--ink2); text-anchor: middle; dominant-baseline: central; }
+.k-box .dg-shape { fill: color-mix(in srgb, var(--t) var(--heat, 0%), var(--card)); }
+.k-box.t-blue .dg-shape, .k-box.t-amber .dg-shape, .k-box.t-red .dg-shape, .k-box.t-green .dg-shape, .k-box.t-purple .dg-shape { stroke: var(--t); }
+.k-box.on .dg-shape { fill: color-mix(in srgb, var(--t) 20%, var(--card)); stroke: var(--t); stroke-width: 2.4; }
+.k-box.cell .dg-shape { stroke-width: 1; }
+.k-slot .dg-shape { fill: none; stroke: var(--line2); stroke-dasharray: 4 5; stroke-width: 1.2; }
+.k-area .dg-shape { fill: color-mix(in srgb, var(--t) 6%, transparent); stroke: color-mix(in srgb, var(--t) 30%, transparent); stroke-width: 1.2; }
+.k-area.on .dg-shape { stroke: var(--t); }
+.dg-atext { font: 600 13px var(--sans); fill: var(--t); }
+.k-line .dg-shape { fill: none; stroke: var(--line2); }
+.k-bar .dg-shape { fill: color-mix(in srgb, var(--t) 45%, var(--card)); stroke: none; }
+.k-bar.on .dg-shape { fill: var(--t); }
+.dg-text { font-family: var(--sans); fill: var(--ink); }
+.k-text.t-blue .dg-text, .k-text.t-amber .dg-text, .k-text.t-red .dg-text, .k-text.t-green .dg-text, .k-text.t-purple .dg-text, .k-text.t-grey .dg-text { fill: var(--t); }
+.k-text.on .dg-text { font-weight: 600; }
+path.dg-link { fill: none; stroke: color-mix(in srgb, var(--t) 60%, var(--bg)); stroke-width: 1.8; }
+.dg-tip { fill: color-mix(in srgb, var(--t) 60%, var(--bg)); }
+.k-link.on path.dg-link { stroke: var(--t); stroke-width: 2.6; } .k-link.on .dg-tip { fill: var(--t); }
+.dg-ltext { font: 600 13px var(--sans); fill: var(--t); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+.k-send .dg-shape { fill: var(--t); stroke: var(--bg); stroke-width: 2; } .k-send .dg-word { fill: var(--bg); }
+.has-info:hover .dg-shape, .sel .dg-shape { stroke: var(--acc); stroke-width: 2.4; }
+.dg-axis { fill: none; stroke: var(--ink2); stroke-width: 1.4; }
+.dg-rule { stroke: var(--line2); stroke-width: 1; stroke-dasharray: 3 5; }
+.dg-tick { font: 12px var(--sans); fill: var(--ink2); } .dg-name { fill: var(--t); font-weight: 600; }
+.dg-curve { fill: none; stroke: var(--t); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; } .dg-curve.dashed { stroke-dasharray: 5 7; stroke-width: 2; }
+.dg-mark { fill: var(--acc); stroke: var(--bg); stroke-width: 2; }
+
+/* the page: title on top, the story under the picture, everything to try on the right */
+.ws-diagram .ws-head { right: 318px; max-width: none; }
+.ws-diagram .ws-sub { max-width: 620px; }
+.dg-caption {
+  position: absolute; left: 24px; bottom: 88px; width: calc(100% - 342px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 6px 22px; align-items: center;
+  padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(170deg, var(--glass-sheen), transparent 55%) padding-box, var(--glass);
+  box-shadow: var(--glass-rim), var(--glass-shadow); backdrop-filter: var(--lens, ) blur(3px) var(--glass-tone);
+}
+.dg-stage-now { display: flex; gap: 14px; align-items: flex-start; min-height: 74px; }
+.dg-caption .ws-chapter-num { font-size: 30px; }
+.dg-caption .ws-chapter-name { margin: 0 0 3px; font-size: 15px; }
+.dg-caption .ws-chapter-text { font-size: 13px; line-height: 1.5; }
+.dg-say { margin: 0; padding-left: 20px; border-left: 2px solid var(--c, var(--acc)); font: 600 15px/1.4 var(--sans); color: var(--ink); min-height: 63px; display: flex; align-items: center; }
+.dg-count { font: 11.5px var(--mono); color: var(--ink2); white-space: nowrap; min-width: 96px; text-align: right; }
+.dg-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; } .dg-presets:empty { display: none; }
+.dg-presets .ws-pill { padding: 4px 10px; font-size: 12px; }
+.dg-choice .ws-seg { grid-column: 1 / -1; } .dg-choice .ws-seg button { flex: 1; font: 12px var(--sans); }
+button.dg-link { background: none; border: 0; padding: 0; color: var(--acc); cursor: pointer; font: 12px var(--sans); letter-spacing: 0; text-transform: none; }
+button.dg-link:hover { text-decoration: underline; }
+.dg-task { display: flex; gap: 9px; font-size: 13px; line-height: 1.45; } .dg-task + .dg-task { margin-top: 11px; }
+.dg-task p { margin: 0; } .dg-task small { display: block; color: var(--ink2); font-size: 12px; } .dg-task small:empty { display: none; }
+.dg-task i { flex: none; width: 15px; height: 15px; margin-top: 2px; border: 1.6px solid var(--ink3); border-radius: 50%; display: grid; place-items: center; }
+.dg-task.done i { border-color: var(--t-green); background: var(--t-green); }
+.dg-task.done i::after { content: ""; width: 3px; height: 6px; border: solid var(--card); border-width: 0 1.8px 1.8px 0; transform: translateY(-1px) rotate(45deg); }
+.dg-score { font: 11px var(--mono); letter-spacing: 0; }
+.dg-simple { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.45; color: var(--ink2); } .dg-simple li + li { margin-top: 5px; }
+
+/* the controls stay in sight in the app's viewer; only a really narrow page hides them behind Details */
+@media (max-width: 1000px) {
+  .ws-diagram .ws-right { display: flex; top: 16px; right: 16px; bottom: 80px; width: 236px; }
+  .ws-diagram .ws-pill.ws-details { display: none; }
+  .ws-diagram .ws-head { right: 270px; max-width: none; }
+  .dg-caption { bottom: 78px; left: 16px; grid-template-columns: 1fr; padding: 10px 14px; }
+  .dg-stage-now { min-height: 0; } .dg-caption .ws-chapter-text { display: none; }
+  .dg-say { padding-left: 0; border: 0; min-height: 42px; font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .ws-diagram .ws-right { display: none; }
+  .ws-diagram .details-open .ws-right { display: flex; }
+  .ws-diagram .ws-pill.ws-details { display: inline-block; }
+  .ws-diagram .ws-head { right: 20px; }
+  .dg-count { display: none; }
+}
+@media (max-height: 640px) { .ws-diagram .ws-sub { display: none; } }
+@media (prefers-reduced-transparency: reduce) { .dg-caption { backdrop-filter: none; } }

@@ -1,0 +1,47 @@
+{
+  "title": "How a <em>555 timer</em> blinks an LED",
+  "subtitle": "A capacitor fills and empties through two resistors, and the 555 chip flips its output each time, about 1.5 times a second.",
+  "kicker": "Workshop · electronics · analog + digital",
+  "timescale": 1,
+  "components": [
+    { "id": "B1", "type": "battery", "value": "9V", "pins": ["bat", "gnd"], "at": [0, 4], "rot": 90, "name": "9 V battery", "info": "Pushes current round the circuit. Its + side is 9 volts above its - side." },
+    { "id": "SW1", "type": "switch", "closed": true, "pins": ["bat", "vcc"], "at": [2, 2], "name": "Power switch", "info": "Click it to switch the circuit off and on. Open, no current can flow at all." },
+    { "id": "R1", "type": "resistor", "value": "1k", "pins": ["vcc", "dis"], "at": [5, 3], "rot": 90, "name": "R1, 1 kΩ", "info": "Feeds the capacitor from the battery. It is small, so it mostly sets how fast the capacitor charges together with R2." },
+    { "id": "R2", "type": "resistor", "value": "47k", "pins": ["dis", "th"], "at": [5, 6], "rot": 90, "name": "R2, 47 kΩ", "info": "The capacitor charges through R1 and R2, and empties through R2 alone, so R2 sets both the on time and the off time." },
+    { "id": "C1", "type": "capacitor", "value": "10u", "pins": ["th", "gnd"], "at": [5, 9], "rot": 90, "name": "Timing capacitor, 10 µF", "info": "Stores charge like a tiny bucket. Its voltage rises while it fills and falls while it empties: that slow ramp is the clock of the blinker." },
+    { "id": "U1", "type": "timer555", "pins": ["gnd", "th", "out", "vcc", "ctl", "th", "dis", "vcc"], "at": [9, 6], "name": "555 timer chip", "info": "Watches the capacitor voltage. Above two thirds of the supply it turns its output off and opens the discharge pin; below one third it turns the output back on." },
+    { "id": "C2", "type": "capacitor", "value": "10n", "pins": ["ctl", "gnd"], "at": [13, 8], "rot": 90, "name": "Control capacitor, 10 nF", "info": "Keeps the 555's internal two-thirds reference steady so electrical noise cannot make it flip early." },
+    { "id": "R3", "type": "resistor", "value": "470", "pins": ["out", "led"], "at": [13, 6], "name": "LED resistor, 470 Ω", "info": "Limits the LED current to about 14 mA. Without it the LED would burn out." },
+    { "id": "D1", "type": "led", "color": "red", "pins": ["led", "gnd"], "at": [16, 7.5], "rot": 90, "name": "Red LED", "info": "Lights whenever the 555 output is high and current flows through it, from its long leg (anode) to its short leg." }
+  ],
+  "probes": [
+    { "node": "th", "label": "Capacitor voltage" },
+    { "node": "out", "label": "555 output" }
+  ],
+  "readouts": [
+    { "label": "LED current", "of": "D1", "what": "current" },
+    { "label": "555 output", "of": "U1", "what": "state" },
+    { "label": "Battery current", "of": "B1", "what": "current" }
+  ],
+  "chapters": [
+    { "name": "Power on", "text": "Close the switch and the battery puts 9 volts across the circuit. The capacitor starts empty, at 0 volts, so the 555 sees a low voltage and turns its output on.", "focus": ["B1", "SW1", "U1"], "set": { "SW1": true } },
+    { "name": "Charging", "text": "Current flows from the battery through R1 and R2 into the capacitor, and its voltage climbs. All this time the 555 output is high, so the LED is lit.", "focus": ["R1", "R2", "C1", "D1"] },
+    { "name": "Flip at two thirds", "text": "When the capacitor reaches 6 volts, two thirds of the supply, the 555 flips: the output goes low, the LED goes dark, and the discharge pin connects to ground.", "focus": ["U1", "C1"] },
+    { "name": "Discharging", "text": "Now the capacitor empties through R2 into the discharge pin. When it falls to 3 volts, one third of the supply, the 555 flips back on and the whole cycle repeats.", "focus": ["R2", "C1", "U1"] },
+    { "name": "The LED", "text": "The output pin drives the LED through a 470 ohm resistor, which keeps the current safe. Change R2 or the capacitor and the blinking speeds up or slows down.", "focus": ["R3", "D1"] }
+  ],
+  "controls": [
+    { "id": "R2", "prop": "value", "label": "R2 (sets the blink speed)", "min": 4700, "max": 100000, "unit": "Ω" }
+  ],
+  "facts": [
+    { "label": "Blink rate", "value": "1.44 / ((R1 + 2·R2)·C) ≈ 1.5 Hz" },
+    { "label": "Flips at", "value": "⅓ and ⅔ of the supply" },
+    { "label": "LED current", "value": "≈ 14 mA" },
+    { "label": "Invented", "value": "1971, Hans Camenzind" }
+  ],
+  "quiz": [
+    { "q": "What sets how fast the LED blinks?", "options": ["The battery voltage", "The resistors and the timing capacitor", "The colour of the LED"], "answer": 1, "why": "The capacitor charges and discharges through R1 and R2, and that takes a time set by R times C." },
+    { "q": "At what capacitor voltage does the 555 turn its output off?", "options": ["3 V (one third)", "6 V (two thirds)", "9 V (full)"], "answer": 1, "why": "The threshold comparator trips at two thirds of the supply." },
+    { "q": "Why is there a resistor in series with the LED?", "options": ["To make it brighter", "To limit the current so the LED does not burn out", "To make it blink"], "answer": 1, "why": "An LED has almost no resistance once it conducts, so something must limit the current." }
+  ]
+}

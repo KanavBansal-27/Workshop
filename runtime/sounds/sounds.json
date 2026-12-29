@@ -1,0 +1,474 @@
+{
+ "shots": {
+  "tick": {
+   "files": [
+    "tick-1.ogg",
+    "tick-2.ogg",
+    "tick-3.ogg",
+    "tick-4.ogg"
+   ],
+   "gain": 0.7
+  },
+  "ratchet": {
+   "files": [
+    "ratchet-1.ogg",
+    "ratchet-2.ogg",
+    "ratchet-3.ogg"
+   ],
+   "gain": 0.8
+  },
+  "switch": {
+   "files": [
+    "switch-1.ogg",
+    "switch-2.ogg"
+   ],
+   "gain": 0.8
+  },
+  "button": {
+   "files": [
+    "button-1.ogg",
+    "button-2.ogg"
+   ],
+   "gain": 0.8
+  },
+  "click": {
+   "files": [
+    "click-1.ogg",
+    "click-2.ogg"
+   ],
+   "gain": 0.8
+  },
+  "clack": {
+   "files": [
+    "clack-1.ogg",
+    "clack-2.ogg",
+    "clack-3.ogg"
+   ],
+   "gain": 0.8
+  },
+  "thock": {
+   "files": [
+    "thock-1.ogg",
+    "thock-2.ogg",
+    "thock-3.ogg"
+   ],
+   "gain": 0.9
+  },
+  "chime": {
+   "files": [
+    "chime-1.ogg"
+   ],
+   "gain": 0.7
+  },
+  "hiss": {
+   "files": [
+    "hiss-1.ogg"
+   ],
+   "gain": 0.5
+  },
+  "whoosh": {
+   "files": [
+    "whoosh-1.ogg"
+   ],
+   "gain": 0.7
+  },
+  "chuff": {
+   "files": [
+    "chuff-1.ogg",
+    "chuff-2.ogg",
+    "chuff-3.ogg"
+   ],
+   "gain": 0.8
+  },
+  "relay": {
+   "files": [
+    "relay-1.ogg",
+    "relay-2.ogg",
+    "relay-3.ogg"
+   ],
+   "gain": 0.7
+  },
+  "bang": {
+   "files": [
+    "bang-1.ogg"
+   ],
+   "gain": 0.9
+  }
+ },
+ "loops": {
+  "steam": {
+   "file": "loop-steam.ogg",
+   "from": 0.06,
+   "len": 5.35363,
+   "gain": 0.6
+  },
+  "air": {
+   "file": "loop-air.ogg",
+   "from": 0.06,
+   "len": 2.28866,
+   "gain": 0.35
+  },
+  "whine": {
+   "file": "loop-whine.ogg",
+   "from": 0.06,
+   "len": 3.57678,
+   "gain": 0.45
+  },
+  "motor": {
+   "file": "loop-motor.ogg",
+   "from": 0.06,
+   "len": 2.97717,
+   "gain": 0.5
+  },
+  "whir": {
+   "file": "loop-whir.ogg",
+   "from": 0.06,
+   "len": 3.16862,
+   "gain": 0.4
+  },
+  "fan": {
+   "file": "loop-fan.ogg",
+   "from": 0.06,
+   "len": 3.49918,
+   "gain": 0.45
+  }
+ },
+ "engines": {
+  "v6": {
+   "cyl": 6,
+   "layers": [
+    {
+     "file": "v6-1.ogg",
+     "from": 0.06,
+     "len": 1.2334,
+     "fire": 50.5
+    },
+    {
+     "file": "v6-2.ogg",
+     "from": 0.06,
+     "len": 2.35803,
+     "fire": 95
+    },
+    {
+     "file": "v6-3.ogg",
+     "from": 0.06,
+     "len": 2.24562,
+     "fire": 125
+    },
+    {
+     "file": "v6-4.ogg",
+     "from": 0.06,
+     "len": 2.36746,
+     "fire": 165
+    }
+   ],
+   "gain": 0.9
+  },
+  "v8": {
+   "cyl": 8,
+   "layers": [
+    {
+     "file": "v8-1.ogg",
+     "from": 0.06,
+     "len": 2.45093,
+     "fire": 57
+    },
+    {
+     "file": "v8-2.ogg",
+     "from": 0.06,
+     "len": 2.43701,
+     "fire": 74
+    },
+    {
+     "file": "v8-3.ogg",
+     "from": 0.06,
+     "len": 2.43844,
+     "fire": 100
+    },
+    {
+     "file": "v8-4.ogg",
+     "from": 0.06,
+     "len": 2.12415,
+     "fire": 140
+    }
+   ],
+   "gain": 0.9
+  },
+  "i6": {
+   "cyl": 6,
+   "layers": [
+    {
+     "file": "i6-1.ogg",
+     "from": 0.06,
+     "len": 2.19789,
+     "fire": 42
+    },
+    {
+     "file": "i6-2.ogg",
+     "from": 0.06,
+     "len": 2.71989,
+     "fire": 63
+    },
+    {
+     "file": "i6-3.ogg",
+     "from": 0.06,
+     "len": 2.02315,
+     "fire": 90
+    }
+   ],
+   "gain": 0.9
+  },
+  "single": {
+   "cyl": 1,
+   "layers": [
+    {
+     "file": "single-1.ogg",
+     "from": 0.06,
+     "len": 3.69336,
+     "fire": 4.87
+    }
+   ],
+   "gain": 0.9
+  },
+  "diesel": {
+   "cyl": 6,
+   "layers": [
+    {
+     "file": "diesel-1.ogg",
+     "from": 0.06,
+     "len": 3.84206,
+     "fire": 26.54
+    },
+    {
+     "file": "diesel-2.ogg",
+     "from": 0.06,
+     "len": 2.01989,
+     "fire": 44
+    }
+   ],
+   "gain": 0.9
+  }
+ },
+ "like": {
+  "v10": "v8",
+  "v12": "v8",
+  "i3": "v6",
+  "boxer": "v6",
+  "rotary": "v6",
+  "twin": "single",
+  "i4": "v6"
+ },
+ "credits": [
+  {
+   "title": "Opel Omega B 3.0 V6",
+   "author": "SzPHamer (YouTube)",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Opel_Omega_B_3.0_V6_-_engine_and_exhaust_sound_(YouTube_pK-1MhnSEuk).opus",
+   "files": [
+    "v6-1.ogg",
+    "v6-2.ogg",
+    "v6-3.ogg",
+    "v6-4.ogg"
+   ]
+  },
+  {
+   "title": "Rover-v8-rr79",
+   "author": "Collard",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Rover-v8-rr79.ogg",
+   "files": [
+    "v8-1.ogg",
+    "v8-2.ogg",
+    "v8-3.ogg",
+    "v8-4.ogg"
+   ]
+  },
+  {
+   "title": "Chrysler 225 Slant Six",
+   "author": "Scheinwerfermann",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:225_Slant_Six.ogg",
+   "files": [
+    "i6-1.ogg",
+    "i6-2.ogg",
+    "i6-3.ogg"
+   ]
+  },
+  {
+   "title": "WWS CombustionengineAndoriaS301D",
+   "author": "Work With Sounds",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:WWS_CombustionengineAndoriaS301D.ogg",
+   "files": [
+    "single-1.ogg"
+   ]
+  },
+  {
+   "title": "Clock (tic tac)",
+   "author": "Saaabaaato",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg",
+   "files": [
+    "tick-1.ogg",
+    "tick-2.ogg",
+    "tick-3.ogg",
+    "tick-4.ogg"
+   ]
+  },
+  {
+   "title": "Tools Ratchet",
+   "author": "CapsLok",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Tools_Ratchet.ogg",
+   "files": [
+    "ratchet-1.ogg",
+    "ratchet-2.ogg",
+    "ratchet-3.ogg"
+   ]
+  },
+  {
+   "title": "Clickick switch",
+   "author": "stephan",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Clickick_switch.ogg",
+   "files": [
+    "switch-1.ogg",
+    "switch-2.ogg"
+   ]
+  },
+  {
+   "title": "Computer mouse single click",
+   "author": "Darklanlan",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_mouse_single_click.ogg",
+   "files": [
+    "button-1.ogg",
+    "button-2.ogg",
+    "click-1.ogg",
+    "click-2.ogg"
+   ]
+  },
+  {
+   "title": "Typing - Model M 1986",
+   "author": "Raymangold22",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Typing_-_Model_M_1986.ogg",
+   "files": [
+    "clack-1.ogg",
+    "thock-1.ogg",
+    "clack-2.ogg",
+    "thock-2.ogg",
+    "clack-3.ogg",
+    "thock-3.ogg"
+   ]
+  },
+  {
+   "title": "Bicycle-bell-1",
+   "author": "Soundscape_Leuphana",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-1.wav",
+   "files": [
+    "chime-1.ogg"
+   ]
+  },
+  {
+   "title": "Can of compressed air",
+   "author": "stilgar",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Can_of_compressed_air.ogg",
+   "files": [
+    "hiss-1.ogg",
+    "whoosh-1.ogg",
+    "loop-air.ogg"
+   ]
+  },
+  {
+   "title": "Steam engine",
+   "author": "aradlaw",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Steam_engine.ogg",
+   "files": [
+    "chuff-1.ogg",
+    "chuff-2.ogg",
+    "chuff-3.ogg",
+    "loop-steam.ogg"
+   ]
+  },
+  {
+   "title": "Saab J35D Draken starting and taxiing",
+   "author": "Work With Sounds",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:WWS_SaabJ35DDrakenstartengineandtaxiing.ogg",
+   "files": [
+    "loop-whine.ogg"
+   ]
+  },
+  {
+   "title": "Cordless screwdriver",
+   "author": "Maximilian Schönherr",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Akkuschrauber_%E2%80%93_Cordless_Screwdriver.ogg",
+   "files": [
+    "loop-motor.ogg",
+    "loop-whir.ogg"
+   ]
+  },
+  {
+   "title": "Son d'un tÃ©lÃ©rupteur",
+   "author": "Olivier Pichard",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Son_d%27un_t%C3%A9l%C3%A9rupteur.ogg",
+   "files": [
+    "relay-1.ogg",
+    "relay-2.ogg",
+    "relay-3.ogg"
+   ]
+  },
+  {
+   "title": "Explosion LS100155",
+   "author": "Fg2",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Explosion-LS100155.ogg",
+   "files": [
+    "bang-1.ogg"
+   ]
+  },
+  {
+   "title": "WWS City Bus MAN SG 220 engine",
+   "author": "Work With Sounds / Technical Museum of Slovenia",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:WWS_City_Bus_MAN_SG_220_%E2%80%93_engine.oga",
+   "files": [
+    "diesel-1.ogg",
+    "diesel-2.ogg"
+   ]
+  },
+  {
+   "title": "AT&T copper fan big box",
+   "author": "Ranch9613",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:AT%26T_copper_fan_big_box.ogg",
+   "files": [
+    "loop-fan.ogg"
+   ]
+  }
+ ]
+}

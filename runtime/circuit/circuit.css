@@ -1,0 +1,82 @@
+/* Workshop circuit page: on top of studio.css (same paper / blueprint themes). */
+:root, [data-theme="light"] { --vzero: #8d959e; --vpos: #e0480f; --vneg: #2563eb; --wire: #6b7380; }
+[data-theme="dark"] { --vzero: #5d6b7b; --vpos: #fb7a3c; --vneg: #60a5fa; --wire: #7c8a9b; }
+.cx-svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; user-select: none; }
+.cx-svg:active { cursor: grabbing; }
+.cx-ink { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cx-fill { fill: var(--ink); }
+.cx-thick { stroke-width: 2.6; }
+.cx-thicker { stroke-width: 4.5; }
+.cx-thin { stroke-width: 1.1; }
+.cx-box { fill: var(--card); }
+.cx-wire { fill: none; stroke: var(--wire); stroke-width: 2.2; stroke-linejoin: round; transition: stroke .2s; }
+.cx-wires.dim .cx-wire { opacity: .35; }
+.cx-junction { fill: var(--ink); }
+.cx-dot { fill: none; stroke: #f0a800; stroke-width: 5.4; stroke-linecap: round; stroke-dasharray: 0 18; pointer-events: none; }
+[data-theme="dark"] .cx-dot { stroke: #fde047; }
+.cx-glow { stroke: none; opacity: 0; }
+.cx-wire { cursor: pointer; }
+.cx-wire.on { stroke-width: 4.4; stroke: var(--acc) !important; opacity: 1 !important; }
+.cx-seg { fill: none; stroke: var(--line2); stroke-width: 5; stroke-linecap: round; }
+.cx-seg.on { stroke: #ef4444; }
+.cx-hit { fill: transparent; stroke: none; }
+.cx-part { cursor: pointer; transition: opacity .25s; }
+.cx-part:hover .cx-ink { stroke: var(--acc); }
+.cx-part:hover .cx-fill { fill: var(--acc); }
+.cx-part.sel .cx-ink { stroke: var(--acc); stroke-width: 2.4; }
+.cx-part.sel .cx-fill { fill: var(--acc); }
+.cx-part.dim { opacity: .28; }
+.cx-switch, .cx-pushbutton { cursor: pointer; }
+.cx-label { font: 12px var(--sans); fill: var(--ink2); pointer-events: none; }
+.cx-id { font-weight: 600; fill: var(--ink); }
+.cx-pin { font: 9.5px var(--mono); fill: var(--ink3); }
+.cx-sign { font: 600 13px var(--sans); fill: var(--ink2); }
+.cx-big { font: 600 15px var(--sans); fill: var(--ink); }
+.cx-chip { font: 600 11px var(--sans); fill: var(--ink2); text-anchor: middle; letter-spacing: .06em; }
+.cx-gnd .cx-ink { stroke: var(--ink2); }
+.cx-time { display: grid; line-height: 1.1; min-width: 92px; }
+.cx-time b { font: 600 13px var(--mono); }
+.cx-time small { font-size: 10.5px; color: var(--ink3); }
+.cx-scope { width: 100%; height: auto; aspect-ratio: 480 / 220; background: var(--card); border: 1px solid var(--line); border-radius: 8px; display: block; }
+.cx-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 11.5px; color: var(--ink2); }
+.cx-legend i, .cx-sw-dot { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.cx-scope-win { font: 10.5px var(--mono); letter-spacing: 0; text-transform: none; }
+.cx-sw { display: block; width: 100%; margin-bottom: 6px; text-align: left; }
+.cx-live { margin: 0 0 10px; }
+
+/* breadboard view: real things keep their real colours, the board follows the theme */
+.bb-board { fill: #f7f5ee; stroke: #d5d1c4; stroke-width: 1.2; }
+.bb-gap { fill: #e6e2d6; }
+.bb-holes { fill: #4a4d52; opacity: .5; }
+.bb-num { font: 8.5px var(--mono); fill: #8f8b7d; }
+.bb-sign { font: 600 13px var(--sans); }
+[data-theme="dark"] .bb-board { fill: #cfccc2; stroke: #8f8c82; }
+[data-theme="dark"] .bb-gap { fill: #bab6aa; }
+[data-theme="dark"] .bb-num { fill: #6f6c61; }
+.bb-strip { fill: #0ea5b7; opacity: 0; }
+.bb-strip.on { opacity: .38; }
+.bb-part { cursor: pointer; transition: opacity .25s; }
+.bb-part.dim, .bb-text .dim { opacity: .5; }
+.bb-part.sel { filter: drop-shadow(0 0 0.8px var(--acc)) drop-shadow(0 0 2.5px var(--acc)); }
+.bb-label { font: 600 10.5px var(--sans); fill: #23272e; pointer-events: none; paint-order: stroke; stroke: rgba(247,245,238,.9); stroke-width: 3px; stroke-linejoin: round; }
+.bb-label.off { fill: var(--ink2); stroke: none; }
+.bb-label.sel { fill: #0e7490; }
+.nolabels .bb-label { display: none; }
+.bb-chipname { font: 600 9px var(--mono); fill: #d9dde2; } .bb-chipid { font: 8px var(--mono); fill: #98a0aa; }
+.bb-leg, .bb-code { font: 600 7.5px var(--mono); fill: #e4e7eb; } .bb-code { fill: #3a2408; } .bb-buzzer .bb-code { font-size: 12px; }
+.bb-offt { font: 9px var(--sans); fill: #e4e7eb; } .bb-dc .bb-offt:last-of-type, .bb-ac .bb-offt:last-of-type, .bb-clock .bb-offt:last-of-type { font: 600 11px var(--mono); }
+.bb-big { font: 700 15px var(--sans); fill: #fff; }
+.bb-seg { stroke: #4a3035; stroke-width: 4; stroke-linecap: round; } .bb-seg.on { stroke: #ff4336; }
+.bb-glow { opacity: 0; pointer-events: none; }
+.bb-wire { cursor: pointer; }
+.bb-wire-hit { stroke: transparent; stroke-width: 10; } .bb-wire-edge { stroke: rgba(20, 22, 26, .38); stroke-width: 5; stroke-linecap: round; } .bb-wire-core { stroke-width: 3.6; stroke-linecap: round; }
+.bb-end { stroke: rgba(20, 22, 26, .4); stroke-width: .8; }
+.bb-wires.dim .bb-wire { opacity: .22; } .bb-wires.dim .bb-wire.on { opacity: 1; }
+.bb .cx-dot { stroke: #fff7d6; stroke-width: 3; }
+.cx-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; max-height: 210px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+.cx-steps li { counter-increment: s; display: flex; gap: 7px; align-items: baseline; padding: 4px 6px; border-radius: 6px; font-size: 12px; line-height: 1.35; color: var(--ink2); cursor: pointer; }
+.cx-steps li::before { content: counter(s); min-width: 17px; font: 10.5px var(--mono); color: var(--ink3); }
+.cx-steps li:hover { background: var(--acc-soft); } .cx-steps li.on { background: var(--acc-soft); color: var(--ink); }
+.cx-steps i { flex: none; width: 14px; height: 4px; border-radius: 2px; transform: translateY(-3px); }
+.cx-build-n { font: 10.5px var(--mono); letter-spacing: 0; text-transform: none; }
+.cx-note { margin: 6px 0 0; font-size: 11.5px; color: var(--ink3); } .cx-note:empty { display: none; }

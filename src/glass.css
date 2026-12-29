@@ -1,0 +1,90 @@
+/* Glass effect. Opt-in: nothing is glass until its element gets one of these classes, and only the places the user names get them.
+     glass          frosted surface: buttons, bars, cards, panels
+     glass glass-acc   the same, tinted with the accent colour (main buttons)
+     glass-scroll   on a scrolling element: see-through rounded scroll bar (browsers cannot blur behind one)
+   The element keeps its own shape, size and text. Glass blurs what is BEHIND it, so it needs content behind it to show,
+   and glass inside glass only sees the outer glass. --lens (set by runtime/glass.js) bends the picture at the edges;
+   --glass-tone evens out what is behind so text stays readable without a milky fill. No animation.
+   Repeated class names raise specificity above the button rules in styles.css. Preview: /glass.html (dev only). */
+@property --lens { syntax: "*"; inherits: false; }   /* a lens fits one size, so children must not pick it up */
+:root, [data-theme="light"] {
+  --glass-tone: contrast(.6) brightness(1.24) saturate(2);
+  --glass-fill: rgba(255, 255, 255, .26);
+  --glass-hover: rgba(255, 255, 255, .48);
+  --glass-float: rgba(255, 255, 255, .4);
+  --glass-tag: rgba(255, 255, 255, .78);
+  --glass-sheen: rgba(255, 255, 255, .4);
+  --glass-edge: rgba(255, 255, 255, .75);
+  --glass-rim: rgba(30, 35, 45, .16);
+  --glass-shadow: 0 1px 2px rgba(30, 35, 45, .08), 0 8px 24px rgba(30, 35, 45, .13);
+  --glass-solid: var(--card);
+  --glass-thumb: rgba(30, 35, 45, .26);
+  --glass-thumb-hover: rgba(30, 35, 45, .42);
+}
+[data-theme="dark"] {
+  --glass-tone: contrast(.75) brightness(.62) saturate(1.9);
+  --glass-fill: rgba(22, 36, 54, .3);
+  --glass-hover: rgba(44, 66, 94, .58);
+  --glass-float: rgba(16, 27, 41, .42);
+  --glass-tag: rgba(16, 27, 41, .66);
+  --glass-sheen: rgba(255, 255, 255, .11);
+  --glass-edge: rgba(255, 255, 255, .26);
+  --glass-rim: rgba(170, 205, 240, .24);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .38);
+  --glass-thumb: rgba(190, 215, 240, .26);
+  --glass-thumb-hover: rgba(190, 215, 240, .44);
+}
+
+.glass.glass.glass {
+  background: linear-gradient(165deg, var(--glass-sheen), transparent 48%) padding-box, var(--glass-fill);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 1px 1px 0 var(--glass-edge), inset -1px -1px 0 var(--glass-sheen), inset 0 0 12px var(--glass-sheen), var(--glass-shadow);
+  backdrop-filter: var(--lens, ) blur(var(--glass-blur, 3px)) var(--glass-tone);
+}
+.glass.glass.glass-acc {
+  --glass-fill: color-mix(in srgb, var(--acc) 78%, transparent);
+  --glass-hover: color-mix(in srgb, var(--acc2) 88%, transparent);
+  --glass-sheen: rgba(255, 255, 255, .14);
+  --glass-edge: rgba(255, 255, 255, .45);
+  --glass-solid: var(--acc);
+  color: var(--on-acc);
+}
+button.glass.glass.glass { color: var(--ink); }
+button.glass.glass.glass-acc.glass-acc { color: var(--on-acc); }
+button.glass.glass.glass:hover:not(:disabled) { --glass-fill: var(--glass-hover); }
+button.glass.glass.glass:active:not(:disabled) { box-shadow: inset 0 1px 4px var(--glass-rim), inset 0 0 10px var(--glass-sheen); }
+.glass.glass.glass:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* Floating items. They sit over photos and 3D models of any colour, so the fill is denser to keep the text readable.
+   glass-sm: tags and dots, with a lighter blur and shadow. The 3D and circuit pages have the same look in runtime/studio.css. */
+.banner.floating.glass { --glass-fill: var(--glass-float); }
+.banner.floating.error.glass { --glass-fill: color-mix(in srgb, var(--bad) 14%, var(--glass-float)); }
+.glass-sm {
+  --glass-fill: var(--glass-tag);
+  --glass-blur: 4px;
+  --glass-shadow: 0 1px 4px rgba(0, 0, 0, .22);
+}
+.real-dot.on .glass-sm:first-child { --glass-fill: color-mix(in srgb, var(--acc) 82%, transparent); }
+/* the mic's message floats only in the viewer's side panel; on the Create page it is ordinary text */
+.v-side .mic-wrap .mic-tip, .v-side .mic-wrap .mic-err {
+  background: linear-gradient(165deg, var(--glass-sheen), transparent 48%) padding-box, var(--glass-float);
+  border-color: var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+  backdrop-filter: blur(6px) var(--glass-tone);
+}
+
+/* scrollbar-width / scrollbar-color switch the ::-webkit-scrollbar styling off, so they are reset here */
+.glass-scroll.glass-scroll { scrollbar-width: auto; scrollbar-color: auto; }
+.glass-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
+.glass-scroll::-webkit-scrollbar-track, .glass-scroll::-webkit-scrollbar-corner { background: transparent; }
+.glass-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--glass-sheen), transparent) padding-box, var(--glass-thumb) padding-box;
+  border: 3px solid transparent; border-radius: 999px; min-height: 36px;
+}
+.glass-scroll::-webkit-scrollbar-thumb:hover { background: var(--glass-thumb-hover) padding-box; }
+
+/* Windows "Transparency effects" turned off */
+@media (prefers-reduced-transparency: reduce) {
+  .glass.glass.glass { background: var(--glass-solid); backdrop-filter: none; }
+  .v-side .mic-wrap .mic-tip, .v-side .mic-wrap .mic-err { background: var(--glass-solid); backdrop-filter: none; }
+}
