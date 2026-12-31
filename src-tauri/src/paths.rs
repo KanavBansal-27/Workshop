@@ -2,6 +2,8 @@
 //! Dev / portable: walk up from the exe to the folder that holds `runtime/studio.js`;
 //! runtime = <root>/runtime, data = <root>/data.
 //! Installed: runtime = the bundled resource folder, data = Documents\Workshop.
+//! `.env` (the Gemini key) sits in the project root, or in Documents\Workshop when installed. The local server
+//! serves neither folder, only the ones inside them.
 
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
@@ -9,6 +11,7 @@ use std::sync::OnceLock;
 pub struct Paths {
     pub runtime: PathBuf,
     pub data: PathBuf,
+    pub env: PathBuf,
 }
 
 static PATHS: OnceLock<Paths> = OnceLock::new();
@@ -20,7 +23,7 @@ pub fn init(resource_dir: Option<PathBuf>) -> &'static Paths {
             // the exe as a bundle resource, which must not be mistaken for the project root
             for dir in exe.ancestors().skip(1) {
                 if dir.join("runtime").join("studio.js").is_file() && dir.join("src-tauri").is_dir() {
-                    return Paths { runtime: dir.join("runtime"), data: dir.join("data") };
+                    return Paths { runtime: dir.join("runtime"), data: dir.join("data"), env: dir.join(".env") };
                 }
             }
         }
@@ -29,7 +32,8 @@ pub fn init(resource_dir: Option<PathBuf>) -> &'static Paths {
             .filter(|r| r.join("studio.js").is_file())
             .unwrap_or_else(|| PathBuf::from("runtime"));
         let data = dirs::document_dir().unwrap_or_else(|| PathBuf::from(".")).join("Workshop");
-        Paths { runtime, data }
+        let env = data.join(".env");
+        Paths { runtime, data, env }
     })
 }
 

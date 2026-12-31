@@ -17,7 +17,7 @@ You can then ask questions about it, change it in plain words, hear it explained
 
 - Windows 10 or 11
 - A free Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
-- [Node.js](https://nodejs.org) 20 or newer. The app also uses it to check what Gemini wrote; without it, builds are not checked.
+- [Node.js](https://nodejs.org) 22.13 or newer (25 or newer is best). The app also uses it to check what Gemini wrote; without it, builds are not checked.
 - [Rust](https://rustup.rs) with the [Tauri prerequisites](https://tauri.app/start/prerequisites/)
 
 ## Run it
@@ -37,7 +37,16 @@ The app is written to `src-tauri/target/release/workshop.exe` and the installer 
 
 ## Your API key
 
-Open **Settings** in the app and paste your key. It is saved in `data/settings.json` on your computer (`Documents\Workshop\settings.json` for the installed app) and is sent only to Google's Gemini API. You can use the `GEMINI_API_KEY` environment variable instead. The `data` folder is ignored by git, so the key and everything you build stay out of the repository.
+Everyone uses their own key; there is none in this repository. Open **Settings** in the app and paste yours, or copy `.env.example` to `.env` and fill it in:
+
+```
+GEMINI_API_KEY=your-key
+```
+
+- The key is kept only in `.env` in the project folder (`Documents\Workshop\.env` for the installed app). Git ignores that file, and the `data` folder with everything you build.
+- It is sent only to Google's Gemini API. The interface only ever sees its last 4 characters.
+- The code Gemini writes is checked in a locked-down Node process that cannot read `.env`. From Node 25 it has no network access either. Versions older than 22.13 cannot be locked down.
+- If a key ever gets out, delete it in [Google AI Studio](https://aistudio.google.com/apikey) and make a new one.
 
 ## Tests
 

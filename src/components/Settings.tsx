@@ -111,7 +111,7 @@ export default function Settings({ boot, onSettings, status, setStatus, theme, s
         </div>
         <p className="small muted">
           No key? <a href="#" onClick={(e) => { e.preventDefault(); api.open({ url: 'https://aistudio.google.com/apikey' }); }}>Get one free at Google AI Studio</a>:
-          sign in with Google, press "Create API key", copy it and paste it here. It is stored only on this computer, in the library's settings file.
+          sign in with Google, press "Create API key", copy it and paste it here. It is stored only on this computer, in a private .env file.
         </p>
         <div className="row">
           <label>Model</label>

@@ -120,13 +120,51 @@ fn node() -> Option<PathBuf> {
     std::env::split_paths(&path).map(|d| d.join("node.exe")).find(|p| p.is_file())
 }
 
-/// Runs a node script; returns (passed, output).
-fn run_node(args: &[&std::ffi::OsStr], cwd: &Path, ok_marker: Option<&str>) -> (bool, String) {
+/// Windows' long form of a path (`\\?\C:\...`) in the short form that node's permissions compare with.
+fn short_path(p: &Path) -> String {
+    let s = p.to_string_lossy();
+    s.strip_prefix(r"\\?\").filter(|r| r.as_bytes().get(1) == Some(&b':')).unwrap_or(&s).to_string()
+}
+
+/// `node --version` -> can it lock a script in with `--permission`?
+fn can_lock(version: &str) -> bool {
+    let mut n = version.trim().trim_start_matches('v').split('.').map(|x| x.parse::<u32>().unwrap_or(0));
+    match (n.next().unwrap_or(0), n.next().unwrap_or(0)) { (22, minor) => minor >= 13, (23, minor) => minor >= 5, (major, _) => major >= 24 }
+}
+
+/// The model and diagram checkers run code that Gemini wrote. It may read the runtime and its own folder and nothing
+/// else (so not `.env`), write nothing and start no programs; from Node 25 it cannot use the network either.
+fn locked_in(node: &Path, dir: &Path) -> Vec<String> {
+    static CAN: OnceLock<bool> = OnceLock::new();
+    let can = *CAN.get_or_init(|| {
+        let mut c = Command::new(node);
+        #[cfg(windows)]
+        c.creation_flags(CREATE_NO_WINDOW);
+        c.arg("--version").output().map(|o| can_lock(&String::from_utf8_lossy(&o.stdout))).unwrap_or(false)
+    });
+    if !can {
+        return vec![];
+    }
+    vec!["--permission".into(), "--allow-worker".into(), "--disable-warning=SecurityWarning".into(),
+         format!("--allow-fs-read={}", short_path(&runtime())), format!("--allow-fs-read={}", short_path(dir))]
+}
+
+/// The web app and circuit checkers only read what Gemini wrote; the other two load it.
+fn runs_the_code(script: &Path) -> bool {
+    script.ends_with("runtime/check.mjs") || script.ends_with("diagram/check.mjs")
+}
+
+/// Runs a checker with node; returns (passed, output).
+fn run_node(script: &Path, args: &[&str], cwd: &Path, ok_marker: Option<&str>) -> (bool, String) {
     let Some(n) = node() else { return (true, "node not found: skipped the check".into()) };
-    let mut c = Command::new(n);
+    let mut c = Command::new(&n);
     #[cfg(windows)]
     c.creation_flags(CREATE_NO_WINDOW);
-    match c.args(args).current_dir(cwd).output() {
+    c.env_remove("GEMINI_API_KEY");
+    if runs_the_code(script) {
+        c.args(locked_in(&n, cwd));
+    }
+    match c.arg(short_path(script)).args(args).current_dir(cwd).output() {
         Ok(o) => {
             let s = format!("{}{}", String::from_utf8_lossy(&o.stdout), String::from_utf8_lossy(&o.stderr));
             let ok = match ok_marker { Some(m) => s.contains(m), None => o.status.success() };
@@ -512,10 +550,10 @@ fn build_loop(ev: &Ev, kind: &str, dir: &Path, first: String, cancel: &Arc<Atomi
         // check it
         let rt = runtime();
         let (ok, out) = match kind {
-            "project" => run_node(&[rt.join("check-web.mjs").as_os_str(), ".".as_ref()], dir, Some("CHECK OK")),
-            "circuit" => run_node(&[rt.join("circuit").join("check.mjs").as_os_str(), "circuit.json".as_ref()], dir, Some("CHECK OK")),
-            "diagram" => run_node(&[rt.join("diagram").join("check.mjs").as_os_str(), "diagram.js".as_ref(), "--story".as_ref()], dir, Some("CHECK OK")),
-            _ => run_node(&[rt.join("check.mjs").as_os_str(), "model.js".as_ref()], dir, Some("CHECK OK")),
+            "project" => run_node(&rt.join("check-web.mjs"), &["."], dir, Some("CHECK OK")),
+            "circuit" => run_node(&rt.join("circuit").join("check.mjs"), &["circuit.json"], dir, Some("CHECK OK")),
+            "diagram" => run_node(&rt.join("diagram").join("check.mjs"), &["diagram.js", "--story"], dir, Some("CHECK OK")),
+            _ => run_node(&rt.join("check.mjs"), &["model.js"], dir, Some("CHECK OK")),
         };
         if ok {
             if out.contains("CHECK OK") {
@@ -1131,7 +1169,7 @@ mod live {
         let ev = Ev { app: None, base: Arc::new(Mutex::new(json!({}))) };
         for slug in std::env::var("SLUGS").unwrap().split(',') {
             let dir = paths::kind_dir("diagram").join(slug);
-            let (_, out) = run_node(&[runtime().join("diagram").join("check.mjs").as_os_str(), "diagram.js".as_ref(), "--story".as_ref()], &dir, Some("CHECK OK"));
+            let (_, out) = run_node(&runtime().join("diagram").join("check.mjs"), &["diagram.js", "--story"], &dir, Some("CHECK OK"));
             let story = out.split_once("STORY\n").and_then(|x| x.1.split_once("\nEND OF STORY")).map(|x| x.0).unwrap_or("");
             let brief = library::read_meta(&dir).unwrap_or_default()["brief"].as_str().unwrap_or("").to_string();
             let r = second_look(&ev, &brief, &read(&dir.join("diagram.js")), story, &Arc::new(AtomicBool::new(false)));
@@ -1403,5 +1441,39 @@ mod cut_off {
         assert_eq!(r.ok().unwrap().problems, "");
         assert!(page.contains("<title>New</title>"));
         assert!(asked[1]["contents"][2]["parts"][0]["text"].as_str().unwrap().contains("cut off"));
+    }
+}
+
+#[cfg(test)]
+mod locked {
+    use super::*;
+
+    #[test]
+    fn code_from_gemini_cannot_reach_other_files() {
+        paths::init(None);
+        let (Some(n), dir) = (node(), std::env::temp_dir().join(format!("workshop-locked-{}", std::process::id()))) else { return };
+        let item = dir.join("item");
+        std::fs::create_dir_all(&item).unwrap();
+        std::fs::write(dir.join("secret.txt"), "SECRET").unwrap();
+        std::fs::write(item.join("model.js"), "import fs from 'node:fs';\nlet s; try { s = fs.readFileSync('../secret.txt', 'utf8'); } catch (e) { s = e.code; }\nconsole.log('GOT ' + s + ' ' + process.env.GEMINI_API_KEY);\nexport default {};\n").unwrap();
+        std::fs::copy(runtime().join("examples").join("engine.js"), item.join("engine.js")).unwrap();
+        std::fs::copy(runtime().join("diagram").join("examples").join("cache.js"), item.join("diagram.js")).unwrap();
+        let locks = !locked_in(&n, &item).is_empty();
+        let (_, out) = run_node(&runtime().join("check.mjs"), &["model.js"], &item, None);
+        let good = [run_node(&runtime().join("check.mjs"), &["engine.js"], &item, Some("CHECK OK")),
+                    run_node(&runtime().join("diagram").join("check.mjs"), &["diagram.js", "--story"], &item, Some("CHECK OK"))];
+        std::fs::remove_dir_all(&dir).unwrap();
+        if locks { assert!(out.contains("GOT ERR_ACCESS_DENIED undefined"), "{out}"); }
+        for (ok, out) in good { assert!(ok, "{out}"); }
+    }
+
+    #[test]
+    fn versions_and_paths() {
+        for (v, can) in [("v26.13.1", true), ("v24.0.0", true), ("v23.4.0", false), ("v22.13.0", true), ("v22.12.0", false), ("v20.18.0", false), ("", false)] {
+            assert_eq!(can_lock(v), can, "{v}");
+        }
+        assert_eq!(short_path(Path::new(r"\\?\C:\a b\runtime")), r"C:\a b\runtime");
+        assert_eq!(short_path(Path::new(r"\\?\UNC\pc\x")), r"\\?\UNC\pc\x");
+        assert_eq!(short_path(Path::new(r"D:\x")), r"D:\x");
     }
 }

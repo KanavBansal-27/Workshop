@@ -88,7 +88,6 @@ fn save_thumb(kind: String, slug: String, data: String) -> Result<(), String> {
 
 #[tauri::command]
 fn set_setting(key: String, value: Value) -> Value {
-    let value = if key == "gemini_key" { json!(value.as_str().unwrap_or("").trim()) } else { value };
     settings::public(settings::set(&key, value))
 }
 
@@ -120,6 +119,7 @@ pub fn run() {
                 if let Some(w) = app.get_webview_window("main") { w.open_devtools(); }
             }
             paths::ensure_dirs();
+            settings::move_key();
             library::settle();
             server::start();
             shell::start_menu();

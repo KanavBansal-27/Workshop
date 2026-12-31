@@ -1,9 +1,12 @@
-# Private: the library, the logs and settings.json, which holds the Gemini API key
-/data/
+# Private: the Gemini API key
 .env
 .env.*
+!.env.example
 *.key
 *.pem
+
+# Private: everything you build, the logs and the settings
+/data/
 
 # Local notes and editor settings
 /CLAUDE.md

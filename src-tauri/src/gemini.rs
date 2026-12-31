@@ -32,12 +32,7 @@ pub fn key() -> Option<String> {
     if STAND_IN.lock().unwrap().is_some() {
         return Some("test".into());
     }
-    settings::get()
-        .get("gemini_key")
-        .and_then(|v| v.as_str())
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .or_else(|| std::env::var("GEMINI_API_KEY").ok().filter(|s| !s.trim().is_empty()))
+    settings::key().or_else(|| std::env::var("GEMINI_API_KEY").ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty()))
 }
 
 fn agent() -> ureq::Agent {
@@ -94,15 +89,20 @@ impl std::fmt::Display for GErr {
     }
 }
 
+/// Error texts end up on screen and in data/logs: the key must never be in one.
+fn without_key(m: String) -> String {
+    match key() { Some(k) if k.len() >= 16 => m.replace(&k, "(key)"), _ => m }
+}
+
 fn api_error(e: ureq::Error) -> GErr {
     match e {
         ureq::Error::Status(code, r) => {
             let body = r.into_string().unwrap_or_default();
             let msg = serde_json::from_str::<Value>(&body).ok().and_then(|v| v["error"]["message"].as_str().map(|s| s.to_string())).unwrap_or(body);
-            let short: String = msg.chars().take(300).collect();
+            let short: String = without_key(msg).chars().take(300).collect();
             if code == 429 { GErr::Quota(short) } else if code == 400 && short.contains("API key") { GErr::Other("Gemini rejected the API key. Check it in Settings.".into()) } else { GErr::Other(format!("Gemini error {code}: {short}")) }
         }
-        ureq::Error::Transport(t) => GErr::Other(format!("Could not reach Gemini: {t}")),
+        ureq::Error::Transport(t) => GErr::Other(without_key(format!("Could not reach Gemini: {t}"))),
     }
 }
 
